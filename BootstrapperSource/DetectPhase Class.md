@@ -1,10 +1,8 @@
-# Detect Phase
-
-## [Bootstrapper\Phases\DetectPhase.cs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/DetectPhase.cs)
+# [Bootstrapper.Phases.DetectPhase](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/DetectPhase.cs)
 
 For this tutorial, we'll use the detect phase to determine if the bundle has been previously installed, and if so, what version is installed. WiX will use the bundle's upgrade and product codes for this.
 
-### OnDetectBegin method
+## OnDetectBegin method
 
 In the `OnDetectBegin` method, we determine if the currently running bundle is registered or not. We'll save this to a field for later use.
 
@@ -15,7 +13,7 @@ else
     _bundleDetectedState = DetectionState.Absent;
 ```
 
-### OnDetectRelatedBundle method
+## OnDetectRelatedBundle method
 
 The `DetectRelatedBundle` event is triggered when WiX finds an installed bundle that is related to the currently running bundle, but isn't the currently running bundle. For this installer, we can keep things simple. We only care if Windows Installer detected a major upgrade relationship. That means the upgrade code matches, but the product code and versions differ.
 
@@ -50,7 +48,7 @@ if (!_model.State.Bundle.Packages.ContainsKey(e.ProductCode))
     _model.State.Bundle.AddRelatedBundleAsPackage(e);
 ```
 
-### OnDetectComplete method
+## OnDetectComplete method
 
 This is where we can finalize the bundle's status on the machine. Before we do that, we should look at the final HRESULT of the detect phase to make sure everything went as expected.
 
@@ -95,7 +93,7 @@ _model.State.BaStatus = BaStatus.Waiting;
 ```
 
 > [!TIP]
-> This tutorial isn't covering how to handle user configurable options, like install folder. But if your UI asks the user for info before allowing them to install or update __and__ your installer support a silent mode with command line parameters, then this note is for you. Now would be a good time to verify all command line options before allowing the install to proceed. If validation fails, you should set the app state's `PhaseResult` property to an appropriate HRESULT failure code. This is converted to a win32 error and returned when the BA exits. The easiest way to handle this is to use the HRESULT from a .NET exception. Native exceptions all have HRESULTS which convert nicely to win32 errors.
+> This tutorial doesn't covering how to handle user configurable options very well, like install folder. But if your UI asks the user for info before allowing them to install or update __and__ your installer supports a silent mode with command line parameters, then this tip is for you. Now would be a good time to verify all command line options before allowing the install to proceed. If validation fails, you should set the app state's `PhaseResult` property to an appropriate HRESULT failure code. This is converted to a win32 error and returned when the BA exits. The easiest way to handle this is to use the HRESULT from a .NET exception. Native exceptions all have HRESULTS which convert nicely to win32 errors.
 >
 > ```C#
 > _model.State.PhaseResult = new InvalidOperationException().HResult;
@@ -134,4 +132,4 @@ if (followupAction != LaunchAction.Unknown)
     _model.PlanAndApply(followupAction);
 ```
 
-← [Previous: __Phases Overview__](Phases%20Overview.md) || [Next: __Plan Phase__](PlanPhase.cs.md) →
+← [Previous: __Phases Overview__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Phases-Overview) || [Next: __PlanPhase Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/PlanPhase-Class) →

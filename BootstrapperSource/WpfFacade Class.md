@@ -1,10 +1,8 @@
-# UI Facade
+# [Bootstrapper.Models.WpfFacade](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Models/WpfFacade.cs)
 
-## [Bootstrapper\Models\WpfFacade.cs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Models/WpfFacade.cs)
+The [facade pattern]( https://en.wikipedia.org/wiki/Facade_pattern) allows us to expose the few features of the UI framework that the app needs. Ideally, it should be easy to use.
 
-The [facade pattern]( https://en.wikipedia.org/wiki/Facade_pattern) allows us to expose the few features of the UI framework that the app needs. Ideally, it should be easy to use, like handling the dispatching of tasks to the message loop.
-
-### Initialize method
+## Initialize method
 
 We have to wait until the bootstrapper is running before building the UI, and that is what the `Initialize` method is for.
 
@@ -39,7 +37,7 @@ if (IsUiShown)
 }
 ```
 
-### RunMessageLoop method
+## RunMessageLoop method
 
 When running the BA, I like to get the UI displayed quickly, so `Initialize` is called as early as possible. After that, I get the detect phase running. Finally, I start the Windows message loop with the `RunMessageLoop` method on the facade.
 
@@ -49,11 +47,11 @@ With WPF, we simply call `Dispatcher.Run`. If you were to use WinForms, you'd ca
 Dispatcher.Run();
 ```
 
-### Dispatch method
+## Dispatch method
 
 The `Dispatch` method queues the given action on the UI thread. By default, it will wait until the action completes before returning to the caller, but it also allows the action to be queued for the message loop to handle later.
 
-### OnDetectPhaseComplete method
+## OnDetectPhaseComplete method
 
 When the BA starts, the UI is displayed, then the detect phase is started, and finally the message loop is started. At this point the UI is responsive to user input, but the detect phase is still running. It makes a lot of sense that the user can't do much with the UI until detect completes. That's what the `OnDetectPhaseComplete` event handler is for. It's triggered once detect completes.
 
@@ -65,11 +63,11 @@ The BA can then transition into waiting for the user to start the plan phase. Wh
 > [!IMPORTANT]
 > The user should be prevented from exiting the app while the plan and apply phases run. Instead, they should be allowed to cancel, giving the bundle the opportunity to roll the machine back to a stable state.
 
-### OnApplyPhaseComplete method
+## OnApplyPhaseComplete method
 
 When the apply phase completes, the UI will need to be notified again. This event handler is triggered when that happens.
 
 - Display success or failure
 - Allow the user to close the app
 
-← [Previous: __The Model__](Model.cs.md) || [Next: __Application State__](State/AppState.cs.md) →
+← [Previous: __Model Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Model-Class) || [Next: __AppState Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/AppState-Class) →

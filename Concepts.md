@@ -1,14 +1,12 @@
-# Concepts
+## The Bundle
 
-## What Is a Bundle?
+A bundle is a Windows executable that installs one or more packages. It's not named setup.exe. It has a more specific file name to avoid the build error _WIX0388 - The file name 'setup.exe' creates an insecure bundle. Windows will load unnecessary compatibility shims into a bundle with that file name. These compatibility shims can be DLL hijacked allowing attackers to compromise your customers' computer._
 
-It's a Windows executable file that's not named setup.exe. It has a more specific file name to avoid the build error _WIX0388 - The file name 'setup.exe' creates an insecure bundle. Windows will load unnecessary compatibility shims into a bundle with that file name. These compatibility shims can be DLL hijacked allowing attackers to compromise your customers' computer._
-
-Let's discuss what's in this file. It's similar to an executable zip. The executable portion – the part that Windows will run – will extract files that have been packed into the exe. One type of file packed is our bootstrapper application, or BA. The BA is a single DLL, but can have as many dependencies as you wish, and these dependencies can be any kind of file you want. It might be fun to keep these files down to a reasonable size and count, but how you organize the BA is ultimately up to you. Aside from the BA, all of the installation packages you wish to deploy are also packed in there, so they can be extracted, too. After extracting your BA, it will be run.
+It's similar to an executable zip. The executable portion – the part that Windows will run – will extract files that have been packed into the exe. One type of file packed is our bootstrapper application, or BA. The BA is a single DLL, but can have as many dependencies as you wish, and these dependencies can be any kind of file you want. It might be fun to keep these files down to a reasonable size and count, but how you organize the BA is ultimately up to you. Aside from the BA, all of the installation packages you wish to deploy are also packed in there, so they can be extracted, too. After extracting your BA, it will be run.
 
 The bundle is not your BA. The bundle contains everything – your BA, packages, plus some handy code that deals with extraction and starting your BA. So, when you see me referring to bundle and BA in the rest of this tutorial, you know which bits I'm referring to.
 
-## OK, so what's a BA?
+## The Bootstrapper Application
 
 A bootstrapper application, or BA, manages the planning and execution of the packages that are included in the bundle. It normally has a UI. But be aware that your UI may not always be needed and may not be displayed under some circumstances. Your BA should be able to handle things on its own without a user telling it what to do.
 
@@ -87,8 +85,4 @@ The file _examples.proj_ demonstrates how to publish the .NET Core variants.
 
 <https://github.com/wixtoolset/wix/blob/develop/src/ext/Bal/test/examples/examples.proj>
 
-← [Previous: __Intro__](Home.md)
-
-> → [Next: __.NET Framework Solution Overview__](Framework/Framework%20Solution%20Overview.md)
->
-> → [Next: __.NET Core Solution Overview__](Core/Core%20Solution%20Overview.md)
+← [Previous: __Home__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki) || → [Next: __Solution Overview__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Solution-Overview)

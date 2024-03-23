@@ -1,6 +1,4 @@
-# Bootstrapper Application
-
-## [Bootstrapper\BootstrapperApp.cs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/BootstrapperApp.cs)
+# [Bootstrapper.BootstrapperApp](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/BootstrapperApp.cs)
 
 The `BootstrapperApplication` provides the entry point to our BA, the `Run` method. This is similar in concept to an app's `Main` method.
 
@@ -28,4 +26,4 @@ The loop will continue to run until one of these conditions is met.
 
 When the loop stops, the `finally` block ensures the WiX engine is shut down correctly.
 
-← [Previous: __Bootstrapper App Factory__](WpfBaFactory.cs.md) || [Next: __The Model__](Models/Model.cs.md) →
+← [Previous: __WpfBaFactory Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/WpfBaFactory-Class) || [Next: __Model Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Model-Class) →

@@ -1,6 +1,6 @@
-# Bundle Source
+# Defining a Bundle
 
-## [Bundle\Bundle.wxs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bundle/Bundle.wxs)
+__Bundle.wxs__ [(.NET Framework)](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bundle/Bundle.wxs) || [(.NET Core)](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bundle/Bundle.wxs)
 
 At the very top, you'll find a namespace reference for the WiX bootstrapper application layer.
 
@@ -10,7 +10,19 @@ xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
 
 That's followed by definitions for a few variables that will be referenced in the rest of the source.
 
-The `Bundle` declares the structure of the bundle that will be built. In it, the `BootstrapperApplication` is defined. We reference `WixManagedBootstrapperApplicationHost`, which tells the WiX bundle that our BA is targeting .NET Framework.
+There's a definition for the format of the file name for log files emitted when the bundle is run. I've placed the bundle's version in the file name to make it easier to tell which bundle generated which log during an update.
+
+```XML
+<Log Prefix =".\$(var.ProductName)_$(var.ProductVersion)" Extension="log" />
+```
+
+## Bundle Element
+
+The `Bundle` defines the structure of the bundle that will be built. The `BootstrapperApplication` is declared inside the `Bundle`.
+
+### .NET Framework - Specifying the BA
+
+We reference `WixManagedBootstrapperApplicationHost`, which tells the WiX bundle that our BA is targeting .NET Framework.
 
 ```XML
 <BootstrapperApplication bal:CommandLineVariables="caseInsensitive">
@@ -36,12 +48,28 @@ But our DLL has some dependencies, so we need to make sure they are packed into 
 <Payload SourceFile="$(var.Bootstrapper.TargetDir)WixToolset.Mba.Host.config"/>
 ```
 
-There's a definition for the format of the file name for log files emitted when the bundle is run. I've placed the bundle's version in the file name to make it easier to tell which bundle generated which log during an update.
+### .NET Core - Specifying the BA
+
+We reference `WixDotNetCoreBootstrapperApplicationHost`, which tells the WiX bundle that our BA is targeting .NET Core.
 
 ```XML
-<Log Prefix =".\$(var.ProductName)_$(var.ProductVersion)" Extension="log" />
+<BootstrapperApplication bal:CommandLineVariables="caseInsensitive">
+
+    <bal:WixDotNetCoreBootstrapperApplicationHost SelfContainedDeployment="yes" />
+      
+    ...
+      
+</BootstrapperApplication>
 ```
+
+After this, we add the BA's files to the bundle's payload. In [Bundle.wixproj](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Bundle-Project), we used Heat to harvest the Bootstrapper assembly and all its dependencies. We'll use a `PayloadGroupRef` to reference the `PayloadGroup` that Heat produced.
+
+```XML
+<PayloadGroupRef Id="BA.publish" />
+```
+
+## Chain Element
 
 I'm going to gloss over the `Chain` because there's a lot of WiX 3 help and tutorials that cover declaring a chain of packages. There's tons of functionality available to you; too much to be covered here. I will add that with v4, you need to include the `PrereqPackage` attribute to make sure the packages you deploy are included in the plan.
 
-← [Previous: __.NET Framework Solution Overview__](../Framework%20Solution%20Overview.md) || [Next: __Bootstrapper Overview__](../Bootstrapper/Bootstrapper%20Overview.md) →
+← [Previous: __Solution Overview__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Solution-Overview) || [Next: __Bootstrapper Overview__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Bootstrapper-Overview) →

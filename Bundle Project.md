@@ -1,6 +1,4 @@
-# Bundle Project
-
-## [Bundle\Bundle.wixproj](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bundle/Bundle.wixproj)
+__Bundle.wixproj__ [(.NET Framework)](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bundle/Bundle.wixproj) || [(.NET Core)](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bundle/Bundle.wixproj)
 
 In the first `PropertyGroup`, you'll find
 
@@ -11,16 +9,32 @@ In the first `PropertyGroup`, you'll find
 
 You select which architectures your project will support in `Platforms` with a semi-colon delimited list. Here, only one architecture is specified. In `InstallerPlatform`, you select which of the `Platforms` to build. There's only one, so that's specified.
 
-### Self-contained BA
+You'll find a `ProjectReference` to the Bootstrapper project. This isn't necessary, but sets up some WiX variables that can help when working in the bundle's source code.
 
-For this tutorial, we're publishing the BA using the `dotnet -self-contained` flag. By doing this, we don't have to pre-install .NET before our installer can run. This isn't required, but I feel it's a good option when running a .NET Core BA. If the BA isn't self contained, then the end user will be prompted to download and install .NET when the bundle is run. It's an OK user experience, but not great. The downside is that this will bloat the bundle's size significantly. It takes noticeably longer to extract the BA from the bundle before it is run. You can cover this up by using a splash screen, but that's just a band aid.
+There's a `PackageReference` to the *WixToolset.Bal.wixext* NuGet package.
+
+## Debug file
+
+I personally like to suppress debug files when doing a release build. WiX has its own `SuppressPdbOutput` property. If that interests you, you can add a property group which applies when the `Condition` matches a release build.
+
+```XML
+<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <SuppressPdbOutput>True</SuppressPdbOutput>
+</PropertyGroup>
+```
+
+## .NET Core
+
+### The Self Contained BA
+
+For the .NET Core solution in this tutorial, we're publishing the BA using the `dotnet -self-contained` flag. By doing this, we don't have to pre-install .NET before our installer can run. This isn't required, but I feel it's a good option when running a .NET Core BA. If the BA isn't self contained, then the end user will be prompted to download and install .NET when the bundle is run. It's an OK user experience, but not great. The downside is that this will bloat the bundle's size significantly. It takes noticeably longer to extract the BA from the bundle before it is run. You can cover this up by using a splash screen, but that's just a band aid.
 
 > [!NOTE]
 > In WiX 4, .NET Core BAs come with some baggage because the bundle runs them in-process. Running BAs out of process is planned for WiX 5, so hopefully these issues won't plague us for too long.
 
 If we're building a self-contained app, the bundle will need to include all these files for our BA to run successfully. Thankfully, we can use [Heat](https://wixtoolset.org/docs/tools/heat/) to harvest the publish folder.
 
-Start by adding a reference to the *WixToolset.Heat* NuGet package. While we're at it, add the bootstrapper app extensions, *WixToolset.Bal.wixext*, as well.
+In addition to the *WixToolset.Bal.wixext* NuGet package, add a reference to *WixToolset.Heat*.
 
 ```XML
 <ItemGroup>
@@ -63,14 +77,4 @@ Heat can't do its job unless the Bootstrapper project is published. So, let's ad
 </Target>
 ```
 
-### Debug file
-
-I personally like to suppress debug files when doing a release build. WiX has its own `SuppressPdbOutput` property. If that interests you, you can add a property group which applies when the `Condition` matches a release build.
-
-```XML
-<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
-    <SuppressPdbOutput>True</SuppressPdbOutput>
-</PropertyGroup>
-```
-
-← [Back: __.NET Core Solution Overview__](../Core%20Solution%20Overview.md)
+← [Back: __Solution Overview__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Solution-Overview)

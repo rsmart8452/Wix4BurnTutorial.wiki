@@ -1,5 +1,3 @@
-# Bootstrapper Overview
-
 Before getting into the BA code, take a look at the project structure. You'll notice there's a few files at the project root. Otherwise, models, views, and view models have been placed in folders to keep them organized. If you've guessed this project will be using the MVVM design pattern, you'd be correct.
 
 The `Models` folder contains all code shared between the BA and the UI.
@@ -10,4 +8,4 @@ In `Models\State` you'll find classes for managing application state. There's a 
 
 Under both the `Models` and `ViewModels` folders are `Util` folders. I wanted to separate scaffolding and helpers from the real meat. I won't be covering this stuff so much because it won't be very helpful when learning how to build a BA.
 
-← [Previous: __Bundle Source__ (.NET Core)](../Bundle/Bundle.wxs.md) || [Next: __WiX Config File__](WixToolset.Mba.Host.config.md) →
+← [Previous: __Bundle Source__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Bundle-Source) || [Next: __WiX Config__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/WiX-Config) →

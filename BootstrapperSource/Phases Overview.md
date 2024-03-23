@@ -1,4 +1,4 @@
-# Phases Overview
+# Intro
 
 The installation of the bundle happens in three phases.
 
@@ -14,7 +14,7 @@ Both Windows Installer and WiX use HRESULTs to provide the result of operations.
 
 I suggest not using the `HResult` property to report errors. Throw an exception instead. I've found returning an HRESULT back to be hit and miss. Sometimes the install will fail and roll back appropriately, but other times the result is ignored. Throwing an exception does a better job of getting the engine's attention.
 
-You can, and probably should, check the `Status` property for engine errors and handle them appropriately. A good time to do this is when a phase completes.
+You can, and probably should, check the `Status` property for engine results and handle them appropriately. A good time to do this is when a phase completes.
 
 ```C#
 if (ErrorHelper.HResultIsFailure(e.Status))
@@ -38,6 +38,6 @@ catch (Exception ex)
     log.Write(ex);
     throw;
 }
-````
+```
 
-← [Previous: __Application State__](../Models/State/AppState.cs.md) || [Next: __Detect Phase__](DetectPhase.cs.md) →
+← [Previous: __AppState Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/AppState-Class) || [Next: __DetectPhase Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/DetectPhase-Class) →

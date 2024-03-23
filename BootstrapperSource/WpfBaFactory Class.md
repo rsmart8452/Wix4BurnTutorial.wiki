@@ -1,6 +1,4 @@
-# Bootstrapper App Factory
-
-## [Bootstrapper\WpfBaFactory.cs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/WpfBaFactory.cs)
+# [Bootstrapper.WpfBaFactory](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/WpfBaFactory.cs)
 
 When the bundle starts, a factory is used to build out the BA. The `BootstrapperApplicationFactory` assembly attribute informs the bundle which class is the factory.
 
@@ -44,8 +42,8 @@ These are split into the detect, plan, and apply phases, but there are also a co
 
 If you look closely at these methods, you'll notice they all instantiate a class that handles specific events, but references to those instances aren't maintained. Each of these has the model injected into them. These event handlers deal with the majority of detecting and managing the packages in the bundle during the install.
 
-← [Previous: __WiX Config File__ (.NET Framework)](WixToolset.Mba.Host.config.md)
+← [Previous: __WiX Config__ (.NET Framework)](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/WiX-Config-(Framework))
 
-← [Previous: __WiX Config File__ (.NET Core)](../../Core/Bootstrapper/WixToolset.Mba.Host.config.md)
+← [Previous: __WiX Config__ (.NET Core)](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/WiX-Config-(Core))
 
-> [Next: __Bootstrapper Application__](BootstrapperApp.cs.md) →
+> [Next: __BootstrapperApp Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/BootstrapperApp-Class) →

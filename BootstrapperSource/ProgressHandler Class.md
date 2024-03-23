@@ -1,7 +1,9 @@
-# Reporting Progress
+# [Bootstrapper.Phases.ProgressHandler](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/ProgressHandler.cs)
+
+## Reporting Progress
 
 The UI displays progress using a progress bar with two text blocks below it for a package name and a message. The view model that manages this display exposes the `ProcessProgressReport` method. A `ProgressReport` contains the three pieces of data that the UI can display. Additionally, it treats `null` different from `String.Empty`. A null value can be used to prevent the display from changing a data point, while `String.Empty` can be used to explicitly clear it.
-> From [Bootstrapper\ViewModels\ProgressViewModel.cs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/ViewModels/ProgressViewModel.cs)
+> From [Bootstrapper.ViewModels.ProgressViewModel](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/ViewModels/ProgressViewModel.cs)
 >
 > ```C#
 > public void ProcessProgressReport(ProgressReport report)
@@ -28,13 +30,9 @@ Earlier, when discussing the UI facade, it was mentioned that a `Progress<T>` in
 > ProgressReporter = new Progress<ProgressReport>(r => _shellVm.ProgressVm.ProcessProgressReport(r));
 > ```
 
-## [Bootstrapper\Phases\ProgressHandler.cs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/ProgressHandler.cs)
+## ProgressHandler Class - The ReportProgress Method
 
-So, we have the UI facade that can dispatch reports and a view model that can receive them.
-
-### ReportProgress method
-
-A helper method to report to the UI will be useful. Using optional parameters that default to null will make it easier to use.
+We have the UI facade that can dispatch reports and a view model that can receive them. A helper method to report to the UI will be useful. Using optional parameters that default to null will make it easier to use.
 
 ```C#
 private void ReportProgress(string message = null, string packageId = null)
@@ -55,11 +53,11 @@ private void ReportProgress(string message = null, string packageId = null)
 }
 ```
 
-### Plan Phase
+## Plan Phase
 
 Plan is usually fast and WiX doesn't provide progress info for it.
 
-#### OnPlanBegin method
+### OnPlanBegin method
 
 We can send a message that the plan phase has started.
 
@@ -68,7 +66,7 @@ var action = _model.State.PlannedAction.ToString().ToLower();
 ReportProgress($"Planning {action}");
 ```
 
-### Apply Phase
+## Apply Phase
 
 The apply phase is performed in two stages.
 
@@ -87,7 +85,7 @@ private int _cacheProgress;
 private int _executeProgress;
 ```
 
-#### OnApplyBegin method
+### OnApplyBegin method
 
 The Apply phase starts with `OnApplyBegin`. The event argument has a property indicating how many stages will be performed. We should save this to accurately report progress.
 
@@ -102,7 +100,7 @@ We can also report that the apply phase has started.
 ReportProgress("Applying changes");
 ```
 
-#### Cache Progress
+### Cache Progress
 
 There are several events involved in caching and reporting progress.
 
@@ -120,7 +118,7 @@ lock (_progressLock)
 ReportProgress("Retrieving", e.PackageOrContainerId);
 ```
 
-#### OnCacheComplete method
+### OnCacheComplete method
 
 When caching is finished, we want to set this stage's progress to 100%.
 
@@ -131,7 +129,7 @@ lock (_progressLock)
 ReportProgress();
 ```
 
-#### OnApplyExecuteProgress method
+### OnApplyExecuteProgress method
 
 Execution of the packages begins next. Here, we're going to report progress when running embedded. For that we need to send the percentage of the executing package as well as the overall percentage. The overall percentage is what we've been calculating for the UI, so let's start with doing that calculation. While we're at it, we'll save the execution stage's progress.
 
@@ -153,7 +151,7 @@ if (_model.State.Display == Display.Embedded)
   _model.Engine.SendEmbeddedProgress(e.ProgressPercentage, overallProgress);
 ```
 
-#### OnExecutePackageComplete method
+### OnExecutePackageComplete method
 
 When completing each package, we want to clear the display of any messages sent to the UI.
 
@@ -161,4 +159,4 @@ When completing each package, we want to clear the display of any messages sent 
 ReportProgress(string.Empty, string.Empty);
 ```
 
-← [Previous: __Cancelling the Install__](CancelHandler.cs.md) || [Next: __Shell View Model__](../ViewModels/ShellViewModel.cs.md) →
+← [Previous: __CancelHandler Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/CancelHandler-Class) || [Next: __ShellViewModel Class__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/ShellViewModel-Class) →
