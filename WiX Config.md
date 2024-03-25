@@ -1,8 +1,6 @@
-# Declaring the Bootstrapper Assembly
-
 __WixToolset.Mba.Host.config__ [(.NET Framework)](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/WixToolset.Mba.Host.config) || [(.NET Core)](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bootstrapper/WixToolset.Mba.Host.config)
 
-A config file is needed to help the bundle find and start up the BA. This file must be named `WixToolset.Mba.Host.config`. In it, a `BootstrapperSectionGroup` is declared (here named *wix.bootstrapper*). This section notes which assembly contains the BA.
+A config file is needed to help the bundle find and start up the BA. This file must be named `WixToolset.Mba.Host.config`. In it, a `BootstrapperSectionGroup` is declared (here named *wix.bootstrapper*). This section notes which assembly contains the BA. In our case, it's *Bootstrapper.dll*.
 
 ```XML
 <wix.bootstrapper>

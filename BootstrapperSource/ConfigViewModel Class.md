@@ -1,4 +1,4 @@
-# [Bootstrapper.ViewModels.ConfigViewModel](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/ViewModels/ConfigViewModel.cs)
+[__Bootstrapper.ViewModels.ConfigViewModel__](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/ViewModels/ConfigViewModel.cs)
 
 This VM demonstrates how you could expose a bundle variable through a property. If we want to assign a value to the package's SAMPLE property, we can define a bundle variable in [Bundle.wxs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bundle/Bundle.wxs).
 

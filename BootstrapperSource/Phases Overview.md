@@ -1,5 +1,3 @@
-# Intro
-
 The installation of the bundle happens in three phases.
 
 1. Detect
@@ -8,7 +6,7 @@ The installation of the bundle happens in three phases.
 
 The classes in the `Bootstrapper.Phases` namespace contain event handlers for these phases. These classes direct and manage the install. The events are triggered while Windows Installer works on evaluating and applying the bundle.
 
-## HRESULTs
+# HRESULTs
 
 Both Windows Installer and WiX use HRESULTs to provide the result of operations. Most event arguments (if not all) passed to your handlers have an `HResult` property that you can use to pass an HRESULT back to the engine. Events that report completion of tasks include an additional `Status` property which contains the engine's HRESULT of that operation.
 
@@ -24,7 +22,7 @@ if (ErrorHelper.HResultIsFailure(e.Status))
 }
 ```
 
-## Exceptions
+# Exceptions
 
 I suggest logging all exceptions in your event handlers. Don't count on WiX to log them for you.
 

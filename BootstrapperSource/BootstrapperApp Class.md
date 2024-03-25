@@ -1,6 +1,6 @@
-# [Bootstrapper.BootstrapperApp](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/BootstrapperApp.cs)
+[__Bootstrapper.BootstrapperApp__](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/BootstrapperApp.cs)
 
-The `BootstrapperApplication` provides the entry point to our BA, the `Run` method. This is similar in concept to an app's `Main` method.
+The `BootstrapperApplication` provides the entry point to our BA. Its `Run` method is similar in concept to an application's `Main` method.
 
 We can use the thread that this method is executing in for our UI message loop. So, we want to get the UI built up and associated with this thread before starting the loop.
 

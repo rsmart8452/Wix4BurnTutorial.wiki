@@ -1,8 +1,8 @@
-# [Bootstrapper.Phases.PlanPhase](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/PlanPhase.cs)
+[__Bootstrapper.Phases.PlanPhase__](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/PlanPhase.cs)
 
 The sample code doesn't do much during the plan phase.
 
-## OnPlanComplete method
+# OnPlanComplete method
 
 When planning completes, we first check to see if it failed because it was cancelled. When the user cancels, the `AppState.CancelRequested` property is set to true. But this is only a request that gets honored later. It's not safe to check the value of this when plan or apply phases complete, since the phases may have completed successfully before this value is checked. When the install is cancelled, WiX's `BootstrapperApplication.Error` event could get triggered. In the handler for this event, we set the `AppState.BaStatus` property to `BaStatus.Cancelled`. We can check the value of this property. But it's also possible for Windows Installer to return an HRESULT of ERROR_INSTALL_USEREXIT. So, we also need to check the HRESULT.
 

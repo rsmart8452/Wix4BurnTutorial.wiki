@@ -13,7 +13,7 @@ You'll find a `ProjectReference` to the Bootstrapper project. This isn't necessa
 
 There's a `PackageReference` to the *WixToolset.Bal.wixext* NuGet package.
 
-## Debug file
+# Debug file
 
 I personally like to suppress debug files when doing a release build. WiX has its own `SuppressPdbOutput` property. If that interests you, you can add a property group which applies when the `Condition` matches a release build.
 
@@ -23,9 +23,9 @@ I personally like to suppress debug files when doing a release build. WiX has it
 </PropertyGroup>
 ```
 
-## .NET Core
+# .NET Core
 
-### The Self Contained BA
+## The Self Contained BA
 
 For the .NET Core solution in this tutorial, we're publishing the BA using the `dotnet -self-contained` flag. By doing this, we don't have to pre-install .NET before our installer can run. This isn't required, but I feel it's a good option when running a .NET Core BA. If the BA isn't self contained, then the end user will be prompted to download and install .NET when the bundle is run. It's an OK user experience, but not great. The downside is that this will bloat the bundle's size significantly. It takes noticeably longer to extract the BA from the bundle before it is run. You can cover this up by using a splash screen, but that's just a band aid.
 
@@ -57,7 +57,7 @@ Have Heat produce a [PayloadGroup](https://wixtoolset.org/docs/schema/wxs/payloa
 <HarvestDirectoryAdditionalOptions>-generate payloadgroup</HarvestDirectoryAdditionalOptions>
 ```
 
-In an `ItemGroup`, configure Heat's harvest folder. This will be the folder the Bootstrapper project is published to. Add a `DirectoryRef` so that the PayloadGroup can be referenced in [Bundle.wxs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bundle/Bundle.wxs). We'll use an XSLT transform ([ba.xslt](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bundle/ba.xslt)) to add the `BAFactoryAssembly` attribute to the BA's assembly (*bootstrapper.dll*) during the harvest.
+In an `ItemGroup`, configure Heat's harvest folder. This will be the folder the Bootstrapper project is published to. Add a `DirectoryRef` so that the `PayloadGroup` can be referenced in [Bundle.wxs](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bundle/Bundle.wxs). We'll use an XSLT transform ([ba.xslt](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Core/Bundle/ba.xslt)) to add the `BAFactoryAssembly` attribute to the BA's assembly (*bootstrapper.dll*) during the harvest.
 
 ```XML
 <ItemGroup>

@@ -1,4 +1,4 @@
-# [Bootstrapper.Models.State.AppState](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Models/State/AppState.cs)
+[__Bootstrapper.Models.State.AppState__](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Models/State/AppState.cs)
 
 This class provides thread safe access to the BA's shared state. While the properties are safe to access and update from any thread, this class doesn't provide atomicity. The solution you're walking through doesn't need to perform atomic operations against the state. However, if you have the need to do so in your bundle, I suggest locking the [model](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Model-Class)'s `State` property when accessing its members like this.
 
@@ -11,7 +11,7 @@ lock (model.State)
 
 If you do this, you'd also want to remove the code from the `AppState` properties because thread safety would no longer be needed.
 
-## Bundle property
+# Bundle property
 
 During the build of a bundle, WiX generates a file containing metadata about the packages included in the bundle. This file is named _BootstrapperApplicationData.xml_ and packed into the bundle.
 

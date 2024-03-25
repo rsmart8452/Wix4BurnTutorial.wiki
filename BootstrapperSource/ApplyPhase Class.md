@@ -1,8 +1,8 @@
-# [Bootstrapper.Phases.ApplyPhase](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/ApplyPhase.cs)
+[__Bootstrapper.Phases.ApplyPhase__](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bootstrapper/Phases/ApplyPhase.cs)
 
 The only thing of note that we're doing is notifying the UI that the install has completed. This class also handles the `Error` event, so we'll look at that, too.
 
-## OnApplyComplete method
+# OnApplyComplete method
 
 The `ApplyComplete` event is raised once the install has been finalized. We handle the same cancel check that we did in the plan phase. We also handle the HRESULT like we did when completing the detect and plan phases. After doing that, we set the BA status to Applied so the UI knows the install was a success.
 
@@ -19,7 +19,7 @@ else
     _model.UiFacade.ShutDown();
 ```
 
-## OnError method
+# OnError method
 
 The WiX engine will raise this event when it encounters an exception.
 > [!IMPORTANT]
