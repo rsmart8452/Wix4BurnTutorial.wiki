@@ -29,9 +29,6 @@ I personally like to suppress debug files when doing a release build. WiX has it
 
 For the .NET Core solution in this tutorial, we're publishing the BA using the `dotnet -self-contained` flag. By doing this, we don't have to pre-install .NET before our installer can run. This isn't required, but I feel it's a good option when running a .NET Core BA. If the BA isn't self contained, then the end user will be prompted to download and install .NET when the bundle is run. It's an OK user experience, but not great. The downside is that this will bloat the bundle's size significantly. It takes noticeably longer to extract the BA from the bundle before it is run. You can cover this up by using a splash screen, but that's just a band aid.
 
-> [!NOTE]
-> In WiX 4, .NET Core BAs come with some baggage because the bundle runs them in-process. Running BAs out of process is planned for WiX 5, so hopefully these issues won't plague us for too long.
-
 If we're building a self-contained app, the bundle will need to include all these files for our BA to run successfully. Thankfully, we can use [Heat](https://wixtoolset.org/docs/tools/heat/) to harvest the publish folder.
 
 In addition to the *WixToolset.Bal.wixext* NuGet package, add a reference to *WixToolset.Heat*.
