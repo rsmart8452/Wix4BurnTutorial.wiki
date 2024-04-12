@@ -17,6 +17,9 @@ Normally, a WPF app uses a `System.Windows.Application` instance to host the app
 - The `BaseBootstrapperApplicationFactory` class is deprecated. WiX no longer requires a factory to build the BA.
 - The *WixToolset.Mba.Host.config* file is deprecated. You no longer need to supply this.
 - The __*WixToolset.Mba.Core*__ NuGet package has been replaced with __*WixToolset.BootstrapperApplicationApi*__ and the namespaces changed. Most of the differences between the v4 and v5 sample solutions are to accommodate the namespace change.
+- `SetUpdateBegin` and `SetUpdateComplete` BA events were removed.
+
+There are other minor differences, but nothing that would hinder updating a BA that targets WiX 4 to one that targets v5.
 
 # Bundle Changes
 
@@ -26,7 +29,10 @@ Normally, a WPF app uses a `System.Windows.Application` instance to host the app
 ](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Wix5/Bundle/Bundle.wxs), authoring the `BootstrapperApplication` is now simpler.
   - You no longer need to reference a bootstrapper host.
   - Reference your BA's EXE using the `SourceFile` attribute.
+    ```XML
+    <BootstrapperApplication SourceFile="$(var.Bootstrapper.TargetDir)Bootstrapper.exe" bal:CommandLineVariables="caseInsensitive">
+    ```
 
-If I were wiser, I would have provided a .NET Framework BA for the sample, but foolishness prevailed. I guess I'm still hoping I can get a practical .NET Core solution working one day. Consequently, like the WiX 4 .NET Core solution, the project file is more complex than it needs to be. It uses Heat and XSLT to generate all the `Payload`s to pull in the dependencies.
+If I were wiser, I would have provided a .NET Framework BA for the sample. I guess I'm still hoping I can get a practical .NET Core solution working one day. Consequently, like the WiX 4 .NET Core solution, the project file is more complex than it needs to be. It uses Heat and XSLT to generate all the `Payload`s to pull in the dependencies.
 
-If your BA is based on .NET Framework, then I suggest using the [Bundle project file](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bundle/Bundle.wixproj) from the WiX 4 Framework sample as a reference instead. Just update the project SDK to `WixToolset.Sdk/5.0.0` and the NuGet references with their v5 counterparts.
+If your BA is based on .NET Framework, then I suggest using the [Bundle project file](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Framework/Bundle/Bundle.wixproj) from the WiX 4 Framework sample as a reference instead. Just update the project SDK to `WixToolset.Sdk/5.0.0` and the NuGet references to their v5 counterparts.

@@ -35,7 +35,7 @@ We reference `WixManagedBootstrapperApplicationHost`, which tells the WiX bundle
 After this, we can add files to the bundle's payload that will be included in addition to the files referenced in the `Chain`. Since we've referenced the managed app host, we need to include at least one DLL where our BA can be found. In our case, this is boostrapper.dll. Since many files can be included as payload, we also need to let WiX know which file contains a factory that can construct our BA. That's done by including the `BAFactoryAssembly` attribute. The factory will be covered when we look at the Bootstrapper project.
 
 ```XML
-<Payload SourceFile="$(var.Bootstrapper.TargetDir)Bootstrapper.dll" bal:BAFactoryAssembly="yes"/>
+<Payload SourceFile="$(var.Bootstrapper.TargetFileName)" bal:BAFactoryAssembly="yes"/>
 ```
 
 But our DLL has some dependencies, so we need to make sure they are packed into the bundle as well. That's done by adding as many `Payload`s you need.
