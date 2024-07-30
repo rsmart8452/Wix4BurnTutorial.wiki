@@ -8,7 +8,7 @@ The code for the BA is mostly identical to the WiX 4 solution.
 
 ## The BA is now an EXE
 
-One of the challenges to using a self-contained .NET Core BA is that a large number of dependencies are generated when it's published. Now that the BA is built as an EXE, I was hoping this issue could be addressed by building a single-file, self-contained BA. Unfortunately, I couldn't get the BA to publish as a single file. I suspect the reference to WinForms (for that pesky window HWND) is the culprit, but I didn't try vary hard to chase the problem down.
+One of the challenges to using a self-contained .NET Core BA is that a large number of dependencies are generated when it's published. Now that the BA is built as an EXE, I was hoping this issue could be addressed by building a single-file, self-contained BA. Unfortunately, I couldn't get the BA to publish as a single file. I suspect the reference to WinForms (for that pesky window HWND) is the culprit, but I didn't try very hard to chase the problem down.
 
 Normally, a WPF app uses a `System.Windows.Application` instance to host the app. When starting a WPF project, this is scaffolded for you in *App.xaml*. Burn doesn't play nice with this class. Instead, use a `Program.Main` method as the entry point for your WPF BA app, as demonstrated in the [sample code](https://github.com/rsmart8452/Wix4BurnTutorial/blob/main/Wix5/Bootstrapper/Program.cs).
 
