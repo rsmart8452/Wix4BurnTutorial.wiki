@@ -79,10 +79,10 @@ Either way, this tutorial covers both options.
 
 The WiX team has put together a series of tests and/or examples of bundles hosting .NET Framework and Core bootstrapper apps.
 
-<https://github.com/wixtoolset/wix/tree/develop/src/ext/Bal/test/examples>
+<https://github.com/wixtoolset/wix/tree/ce73352b1fa1d4f9cded10a0ee410f2e786bd326/src/ext/Bal/test/examples>
 
 The file _examples.proj_ demonstrates how to publish the .NET Core variants.
 
-<https://github.com/wixtoolset/wix/blob/develop/src/ext/Bal/test/examples/examples.proj>
+<https://github.com/wixtoolset/wix/blob/ce73352b1fa1d4f9cded10a0ee410f2e786bd326/src/ext/Bal/test/examples/examples.proj>
 
 ← [Previous: __Home__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki) || → [Next: __Solution Overview__](https://github.com/rsmart8452/Wix4BurnTutorial/wiki/Solution-Overview)
